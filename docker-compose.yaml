@@ -1,28 +1,27 @@
-version: '1'
-
 services:
-  postgres-compose:
-    image: postgres:latest
-    environment:
-      POSTGRES_PASSWORD: "Password123!"
-    ports:
-      - "15432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    networks:
-      - postgres-compose-network
+    postgres-compose:
+        image: postgres:latest
+        environment:
+            POSTGRES_USER: "Oissac"
+            POSTGRES_PASSWORD: "Password123!"
+        ports:
+            - "15432:5432"
+        volumes:
+            - pgdata:/var/lib/postgresql
+        networks:
+            - postgres-compose-network
       
-  pgadmin-compose:
-    image: dpage/pgadmin4:latest
-    environment:
-      PGADMIN_DEFAULT_EMAIL: "gabriel.cgc.contato@gmail.com"
-      PGADMIN_DEFAULT_PASSWORD: "Password123!"
-    ports:
-      - "16543:80"
-    depends_on:
-      - postgres-compose
-    networks:
-      - postgres-compose-network
+    pgadmin-compose:
+        image: dpage/pgadmin4:latest
+        environment:
+            PGADMIN_DEFAULT_EMAIL: "gabriel.cgc.contato@gmail.com"
+            PGADMIN_DEFAULT_PASSWORD: "Password123!"
+        ports:
+            - "16543:80"
+        depends_on:
+            - postgres-compose
+        networks:
+            - postgres-compose-network
 
 networks: 
   postgres-compose-network:
